@@ -16,7 +16,7 @@ public class Book implements Rentable{
         isRented = true;
     }
     @Override
-    public  void returnItem(){
+    public void returnItem(){
         isRented = false;
     }
     @Override

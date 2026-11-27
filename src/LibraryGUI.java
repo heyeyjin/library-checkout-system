@@ -110,6 +110,12 @@ public class LibraryGUI {
             String memberID = idField.getText().trim();
             String memberPW = new String(pwField.getPassword());
 
+            if(memberID.isEmpty() || memberPW.isEmpty()){
+                messageLabel.setForeground(Color.RED);
+                messageLabel.setText("ID와 PW를 입력해주세요.");
+                return;
+            }
+
             try {
                 currentMember = library.login(memberID, memberPW);
                 messageLabel.setForeground(Color.BLUE);

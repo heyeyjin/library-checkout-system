@@ -51,10 +51,11 @@ public class Library {
         if (!member.canRent()) {
             throw new LibraryException("대여 한도를 초과했습니다.");
         }
+        book.rent();
         member.addRentedBook(book);
     }
-    public void returnBook(String memberId, String title) throws LibraryException{
-        Member member = findMemberByID(memberId);
+    public void returnBook(String memberID, String title) throws LibraryException{
+        Member member = findMemberByID(memberID);
         Book book = findBookByTitle(title);
 
         if(member==null){
@@ -64,7 +65,9 @@ public class Library {
         }if(!member.removeRentedBook(book)){
             throw new LibraryException("해당 회원이 대여한 도서가 아닙니다.");
         }
+        book.returnItem();
     }
+
     public Book findBookByTitle(String title){
         for(Book book : books){
             if(book.getTitle().equalsIgnoreCase(title)){
