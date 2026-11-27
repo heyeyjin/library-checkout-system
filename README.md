@@ -1,5 +1,7 @@
 # library-checkout-system
 
+![실행화면](images/gui.png)
+
 - 도서 대출 관리 프로그램
 - 도서·회원 등록, 대여·반납 처리
 
