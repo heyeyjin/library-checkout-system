@@ -1,5 +1,5 @@
 import javax.swing.*;
-import javax.swing.table.DefaultTableModel;
+import javax.swing.table.*;
 import java.awt.*;
 
 public class LibraryGUI {
@@ -184,6 +184,25 @@ public class LibraryGUI {
                 JOptionPane.showMessageDialog(frame, ex.getMessage());
             }
         });
+
+        //폰트 설정
+        Font font = new Font("SansSerif", Font.PLAIN, 14); //산세리프
+        titleField.setFont(font);
+        messageLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
+        table.setFont(font);
+        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 14));
+
+        //색상 설정
+        frame.getContentPane().setBackground(new Color(255, 255, 255)); //창 바탕색
+        bookPanel.setBackground(new Color(240, 238, 233));
+        memberPanel.setBackground(new Color(240, 238, 233));
+        table.setGridColor(new Color(240, 238, 233));
+
+        //간격 설정
+        bookPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10)); //여백
+        table.setRowHeight(28); //줄 높이
+        ((DefaultTableCellRenderer) table.getTableHeader().getDefaultRenderer())
+                .setHorizontalAlignment(SwingConstants.CENTER);
         frame.setVisible(true);
     }
 }
